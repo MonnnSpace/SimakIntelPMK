@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMAK INTELDAKIM PAMEKASAN</title>
+
+  <style>
+    :root {
+      --navy: #102D50;
+      --blue: #1769AA;
+      --gold: #D6AD55;
+      --bg: #F3F6FA;
+      --white: #FFFFFF;
+      --text: #243247;
+      --muted: #718096;
+      --border: #DCE4EE;
+      --green: #16845B;
+      --red: #D64545;
+      --shadow: 0 5px 20px rgba(16,45,80,.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 100;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 15px;
+    }
+
+    .brand {
+      padding: 8px 10px 25px;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: .5px;
+    }
+
+    .brand p {
+      color: #C9D6E5;
+      font-size: 11px;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .nav-label {
+      color: #91A8C2;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      padding: 0 12px;
+      margin: 8px 0 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      color: #DCE7F3;
+      background: transparent;
+      padding: 13px 12px;
+      border-radius: 9px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--blue);
+      color: white;
+    }
+
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding: 17px 10px 0;
+      color: #B9C9DB;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .main {
+      margin-left: 250px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 72px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    .topbar-subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--navy);
+      background: #E8EEF6;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 28px 32px 45px;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 23px;
+    }
+
+    .page-heading h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb span {
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .card-description {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 47px;
+      height: 47px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+      background: #E8F2FC;
+    }
+
+    .stat-icon.gold {
+      background: #FBF4E4;
+    }
+
+    .stat-icon.green {
+      background: #E7F5EF;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .category-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+    }
+
+    .category-item {
+      padding: 13px;
+      border-radius: 9px;
+      background: #F5F8FC;
+      border: 1px solid #E8EEF5;
+    }
+
+    .category-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .category-item span {
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-row .field {
+      min-width: 150px;
+      margin: 0;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      color: #34445A;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .required {
+      color: var(--red);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #D7E0EA;
+      border-radius: 8px;
+      background: white;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .field textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23,105,170,.1);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0 18px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .petugas-checkbox-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FBFCFE;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .petugas-checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px;
+      border-radius: 8px;
+      background: #F1F5FA;
+      cursor: pointer;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .petugas-checkbox-item:hover {
+      background: #E5EDF7;
+    }
+
+    .petugas-checkbox-item:has(input:checked) {
+      background: #E5F0FB;
+      outline: 1px solid #8CB8E0;
+    }
+
+    .petugas-checkbox-item input {
+      width: 17px;
+      height: 17px;
+      min-height: auto;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .preview-petugas {
+      margin-top: 10px;
+      padding: 11px 13px;
+      background: #F0F6FC;
+      border-radius: 8px;
+      color: var(--navy);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .preview-petugas strong {
+      color: var(--blue);
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #9AA7B7;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .step-number {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #E5EAF0;
+      color: #748195;
+    }
+
+    .step.active {
+      color: var(--blue);
+    }
+
+    .step.active .step-number {
+      background: var(--blue);
+      color: white;
+    }
+
+    .step-line {
+      width: 45px;
+      height: 1px;
+      background: #DCE4EE;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 17px;
+      border-top: 1px solid #EDF1F5;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-size: 12px;
+      font-weight: bold;
+      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #10568F;
+    }
+
+    .btn-secondary {
+      background: #E9EEF4;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: #DCE5EF;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-danger {
+      background: #FCEAEA;
+      color: var(--red);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 7px 10px;
+      font-size: 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 700px;
+    }
+
+    th {
+      background: #F3F6FA;
+      color: #526176;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      text-align: left;
+      padding: 13px 12px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #EDF1F5;
+      font-size: 11px;
+      color: #435168;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: #FBFCFE;
+    }
+
+    .table-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 20px;
+      background: #E8F2FC;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      max-width: 250px;
+    }
+
+    .expense-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #FCFDFE;
+    }
+
+    .expense-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+    }
+
+    .expense-header strong {
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .expense-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0 14px;
+    }
+
+    .expense-grid .field {
+      margin-bottom: 12px;
+    }
+
+    .summary-box {
+      background: #F0F6FC;
+      border: 1px solid #DCEAF7;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 17px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .summary-box strong {
+      color: var(--navy);
+    }
+
+    .total-box {
+      background: var(--navy);
+      color: white;
+      padding: 17px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .total-box span {
+      font-size: 12px;
+      color: #DCE7F3;
+    }
+
+    .total-box strong {
+      color: var(--gold);
+      font-size: 21px;
+    }
+
+    .status-message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .status-message.success {
+      display: block;
+      background: #E7F5EF;
+      color: #146B4A;
+    }
+
+    .status-message.error {
+      display: block;
+      background: #FCEAEA;
+      color: #A82F2F;
+    }
+
+    .loading {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #94A0AF;
+      font-size: 10px;
+      padding: 20px 0 0;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,25,45,.55);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 13px;
+      padding: 23px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .modal-close {
+      border: 0;
+      background: #EEF2F6;
+      color: var(--navy);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      border-bottom: 1px solid #EDF1F5;
+      padding: 10px 0;
+      font-size: 12px;
+    }
+
+    .detail-row span:first-child {
+      color: var(--muted);
+    }
+
+    .detail-row strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    @media(max-width: 900px) {
+      .sidebar {
+        width: 220px;
+      }
+
+      .main {
+        margin-left: 220px;
+      }
+
+      .content {
+        padding: 23px 20px 35px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 7px 12px;
+        margin-bottom: 10px;
+      }
+
+      .brand-mark {
+        margin: 0;
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+      }
+
+      .brand h1 {
+        font-size: 13px;
+      }
+
+      .brand p {
+        font-size: 9px;
+      }
+
+      .nav-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+      }
+
+      .nav-btn {
+        min-width: max-content;
+        width: auto;
+        margin: 0;
+        padding: 10px 12px;
+        font-size: 11px;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .topbar {
+        height: 58px;
+        padding: 0 16px;
+      }
+
+      .content {
+        padding: 20px 13px 30px;
+      }
+
+      .page-heading h2 {
+        font-size: 19px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid,
+      .expense-grid,
+      .petugas-checkbox-list {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid .full {
+        grid-column: auto;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .step-line {
+        width: 18px;
+      }
+
+      .step {
+        font-size: 9px;
+      }
+
+      .detail-row {
+        grid-template-columns: 110px 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <h1>SIMAK INTELDAKIM</h1>
+        <p>Sistem Manajemen Administrasi Kegiatan<br>Seksi Inteldakim Pamekasan</p>
+      </div>
+    </div>
+
+    <div class="nav-label">MENU UTAMA</div>
+
+    <nav>
+      <button class="nav-btn active" id="nav-dashboard"
+        onclick="showPage('dashboard')">
+        <span class="nav-icon">▦</span> Dashboard
+      </button>
+
+      <button class="nav-btn" id="nav-kegiatan1"
+        onclick="mulaiInputKegiatan()">
+        <span class="nav-icon">＋</span> Input Kegiatan Sprint
+      </button>
+
+      <button class="nav-btn" id="nav-petugas"
+        onclick="showPage('petugas')">
+        <span class="nav-icon">♙</span> Data Petugas
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>SEKSI INTELDAKIM</strong><br>
+      Kantor Imigrasi Pamekasan<br>
+      SIMAK INTELDAKIM © 2027
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">Dashboard Utama</div>
+        <div class="topbar-subtitle" id="pageSubtitle">
+          Sistem Manajemen Administrasi Kegiatan Inteldakim Pamekasan
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-avatar">ID</div>
+        <span>Administrator</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumb">Menu Utama / <span>Dashboard</span></div>
+            <h2>Dashboard Utama</h2>
+            <p>Ringkasan Kegiatan Administrasi Seksi Intelijen dan Penindakan Keimigrasian.</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="mulaiInputKegiatan()">
+            ＋ Input Kegiatan
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Filter Periode Kegiatan</div>
+          <div class="card-description">
+            Pilih rentang tanggal untuk menampilkan rekap kegiatan.
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="filterMulai">Dari Tanggal</label>
+              <input type="date" id="filterMulai">
+            </div>
+
+            <div class="field">
+              <label for="filterSelesai">Sampai Tanggal</label>
+              <input type="date" id="filterSelesai">
+            </div>
+
+            <button class="btn btn-primary" onclick="muatDashboard()">
+              Tampilkan
+            </button>
+
+            <button class="btn btn-secondary" onclick="resetFilterDashboard()">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">▤</div>
+            <div>
+              <div class="stat-label">Jumlah Kegiatan</div>
+              <div class="stat-value" id="statKegiatan">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon gold">Rp</div>
+            <div>
+              <div class="stat-label">Total Pengeluaran</div>
+              <div class="stat-value" id="statPengeluaran">Rp0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">♙</div>
+            <div>
+              <div class="stat-label">Petugas Terlibat</div>
+              <div class="stat-value" id="statPetugas">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title">Rekap Kategori Kegiatan</div>
+            <div class="card-description">
+              Jumlah kegiatan berdasarkan kategori.
+            </div>
+            <div class="category-list" id="rekapKategori">
+              <div class="loading">Memuat data kategori...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Informasi Sistem</div>
+            <div class="card-description">
+              Aplikasi Administrasi Kegiatan Inteldakim.
+            </div>
+
+            <div class="category-item">
+              <strong>Nama Aplikasi</strong>
+              <span style="font-size:13px">SIMAK INTELDAKIM</span>
+            </div>
+
+            <div class="category-item" style="margin-top:10px">
+              <strong>Unit Kerja</strong>
+              <span style="font-size:13px">Seksi Intelijen dan Penindakan Keimigrasian</span>
+            </div>
+
+            <div class="category-item" style="margin-top:10px">
+              <strong>Wilayah</strong>
+              <span style="font-size:13px">Pamekasan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="page-heading" style="margin-bottom:15px">
+            <div>
+              <div class="card-title">Riwayat Kegiatan Sprint</div>
+              <div class="card-description" style="margin-bottom:0">
+                Daftar kegiatan yang telah tersimpan dalam sistem.
+              </div>
+            </div>
+
+            <input
+              type="search"
+              id="searchRiwayat"
+              class="search-input"
+              placeholder="Cari kegiatan..."
+              oninput="tampilkanRiwayat()"
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Sprint</th>
+                  <th>Nomor Sprint</th>
+                  <th>Tanggal Sprint</th>
+                  <th>Kategori</th>
+                  <th>Petugas</th>
+                  <th>Total Pengeluaran</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelRiwayat">
+                <tr><td colspan="8" class="table-empty">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KEGIATAN PAGE 1 ================= -->
+      <section class="page" id="page-kegiatan1">
+
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumb">Menu Utama / Input Kegiatan / <span>Data Sprint</span></div>
+            <h2>Input Rekap Kegiatan Sprint</h2>
+            <p>Masukkan identitas Sprint, informasi kegiatan, dan petugas pelaksana.</p>
+          </div>
+        </div>
+
+        <div class="step-indicator">
+          <div class="step active">
+            <div class="step-number">1</div>
+            Data Kegiatan
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step2Indicator">
+            <div class="step-number">2</div>
+            Data Pengeluaran
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Identitas Sprint</div>
+          <div class="card-description">
+            Lengkapi informasi dasar surat perintah kegiatan.
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="namaSprint">Nama Sprint <span class="required">*</span></label>
+              <input type="text" id="namaSprint" placeholder="Masukkan nama Sprint">
+            </div>
+
+            <div class="field">
+              <label for="noSprint">Nomor Sprint <span class="required">*</span></label>
+              <input type="text" id="noSprint" placeholder="Masukkan nomor Sprint">
+            </div>
+
+            <div class="field">
+              <label for="tanggalSprint">Tanggal Sprint <span class="required">*</span></label>
+              <input type="date" id="tanggalSprint">
+            </div>
+
+            <div class="field">
+              <label for="kategoriKegiatan">Kategori Kegiatan <span class="required">*</span></label>
+              <select id="kategoriKegiatan">
+                <option value="">Pilih kategori kegiatan</option>
+                <option value="Operasi Mandiri">Operasi Mandiri</option>
+                <option value="Operasi Intelijen">Operasi Intelijen</option>
+                <option value="Operasi Gabungan">Operasi Gabungan</option>
+                <option value="Timpora">Timpora</option>
+                <option value="Desa Binaan">Desa Binaan</option>
+                <option value="Deportasi">Deportasi</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tanggalMulai">Tanggal Kegiatan Mulai <span class="required">*</span></label>
+              <input type="date" id="tanggalMulai">
+            </div>
+
+            <div class="field">
+              <label for="tanggalSelesai">Tanggal Kegiatan Selesai <span class="required">*</span></label>
+              <input type="date" id="tanggalSelesai">
+            </div>
+
+            <div class="field full">
+              <label for="lokasi">Lokasi Kegiatan <span class="required">*</span></label>
+              <textarea id="lokasi" placeholder="Masukkan lokasi pelaksanaan kegiatan"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Petugas Pelaksana</div>
+          <div class="card-description">
+            Centang satu atau beberapa nama petugas yang terlibat dalam kegiatan Sprint.
+          </div>
+
+          <div class="filter-row" style="margin-bottom:12px">
+            <input
+              type="search"
+              id="searchPetugasPilihan"
+              placeholder="Cari nama petugas..."
+              oninput="filterPilihanPetugas()"
+              style="max-width:300px;width:100%;min-height:40px;padding:9px 12px;border:1px solid #D7E0EA;border-radius:8px;font-size:12px"
+            >
+
+            <button type="button" class="btn btn-secondary btn-small"
+              onclick="pilihSemuaPetugas(true)">
+              Pilih Semua
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-small"
+              onclick="pilihSemuaPetugas(false)">
+              Hapus Pilihan
+            </button>
+          </div>
+
+          <div id="petugasTerpilih" class="petugas-checkbox-list">
+            <p class="loading">Memuat daftar petugas...</p>
+          </div>
+
+          <div id="previewPetugas" class="preview-petugas">
+            Belum ada petugas yang dipilih.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showPage('dashboard')">
+            ← Kembali ke Dashboard
+          </button>
+
+          <button class="btn btn-primary" onclick="lanjutKePengeluaran()">
+            Lanjut ke Pengeluaran →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= KEGIATAN PAGE 2 ================= -->
+      <section class="page" id="page-kegiatan2">
+
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumb">Menu Utama / Input Kegiatan / <span>Pengeluaran</span></div>
+            <h2>Input Pengeluaran Kegiatan</h2>
+            <p>Masukkan rincian pengeluaran yang digunakan dalam kegiatan Sprint.</p>
+          </div>
+        </div>
+
+        <div class="step-indicator">
+          <div class="step active">
+            <div class="step-number">1</div>
+            Data Kegiatan
+          </div>
+          <div class="step-line"></div>
+          <div class="step active">
+            <div class="step-number">2</div>
+            Data Pengeluaran
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ringkasan Kegiatan</div>
+          <div class="card-description">
+            Periksa kembali informasi kegiatan sebelum menyimpan.
+          </div>
+
+          <div class="summary-box" id="ringkasanDraft">
+            Belum ada ringkasan kegiatan.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="page-heading" style="margin-bottom:15px">
+            <div>
+              <div class="card-title">Rincian Pengeluaran</div>
+              <div class="card-description" style="margin-bottom:0">
+                Tambahkan satu atau beberapa rincian pengeluaran.
+              </div>
+            </div>
+
+            <button class="btn btn-gold" onclick="tambahPengeluaran()">
+              ＋ Tambah Pengeluaran
+            </button>
+          </div>
+
+          <div id="expenseList"></div>
+
+          <div class="total-box">
+            <span>Total Seluruh Pengeluaran</span>
+            <strong id="totalPengeluaran">Rp0</strong>
+          </div>
+        </div>
+
+        <div id="statusSimpan" class="status-message"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="kembaliKeDataKegiatan()">
+            ← Kembali
+          </button>
+
+          <button class="btn btn-success" id="btnSimpanKegiatan"
+            onclick="simpanDraftKegiatan()">
+            Simpan Kegiatan
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= DATA PETUGAS ================= -->
+      <section class="page" id="page-petugas">
+
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumb">Menu Utama / <span>Data Petugas</span></div>
+            <h2>Data Petugas</h2>
+            <p>Kelola data petugas Seksi Intelijen dan Penindakan Keimigrasian.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tambah Data Petugas</div>
+          <div class="card-description">
+            Isi identitas petugas untuk ditambahkan ke dalam daftar petugas.
+          </div>
+
+          <div id="statusPetugas" class="status-message"></div>
+
+          <form id="formPetugas" onsubmit="event.preventDefault();simpanDataPetugas();">
+            <div class="form-grid">
+              <div class="field">
+                <label for="petugasNama">Nama Petugas <span class="required">*</span></label>
+                <input type="text" id="petugasNama" required placeholder="Nama lengkap petugas">
+              </div>
+
+              <div class="field">
+                <label for="petugasNip">NIP Petugas <span class="required">*</span></label>
+                <input type="text" id="petugasNip" required placeholder="Masukkan NIP">
+              </div>
+
+              <div class="field">
+                <label for="petugasJabatan">Jabatan</label>
+                <input type="text" id="petugasJabatan" placeholder="Masukkan jabatan">
+              </div>
+
+              <div class="field">
+                <label for="petugasPangkat">Pangkat/Golongan</label>
+                <input type="text" id="petugasPangkat" placeholder="Masukkan pangkat/golongan">
+              </div>
+
+              <div class="field">
+                <label for="petugasSeksi">Seksi</label>
+                <input type="text" id="petugasSeksi"
+                  value="Seksi Intelijen dan Penindakan Keimigrasian">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-secondary">
+                Reset Form
+              </button>
+
+              <button type="submit" class="btn btn-primary" id="btnSimpanPetugas">
+                Simpan Data Petugas
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="page-heading" style="margin-bottom:15px">
+            <div>
+              <div class="card-title">Daftar Petugas</div>
+              <div class="card-description" style="margin-bottom:0">
+                Data petugas yang tersimpan dalam sistem.
+              </div>
+            </div>
+
+            <input
+              type="search"
+              id="searchDaftarPetugas"
+              class="search-input"
+              placeholder="Cari petugas..."
+              oninput="tampilkanTabelPetugas()"
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Petugas</th>
+                  <th>NIP</th>
+                  <th>Jabatan</th>
+                  <th>Pangkat/Golongan</th>
+                  <th>Seksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelPetugas">
+                <tr><td colspan="6" class="table-empty">Memuat data petugas...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        SIMAK INTELDAKIM PAMEKASAN · Sistem Manajemen Administrasi Kegiatan
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL DETAIL KEGIATAN -->
+<div class="modal-backdrop" id="modalDetail">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Detail Kegiatan Sprint</h3>
+      <button class="modal-close" onclick="tutupModal()">×</button>
+    </div>
+    <div id="isiDetail"></div>
+  </div>
+</div>
+
+<script>
+  // =====================================================
+  // VARIABEL GLOBAL
+  // =====================================================
+
+  let daftarKegiatan = [];
+  let daftarPetugas = [];
+  let draftKegiatan = {};
+  let jumlahExpense = 0;
+
+  const kategoriPengeluaran = [
+    'Transportasi',
+    'Konsumsi',
+    'Akomodasi',
+    'Operasional',
+    'ATK',
+    'Lainnya'
+  ];
+
+  // =====================================================
+  // UTILITAS
+  // =====================================================
+
+  function escapeHTML(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function formatRupiah(angka) {
+    return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
+  }
+
+  function formatTanggal(tanggal) {
+    if (!tanggal) return '-';
+
+    const str = String(tanggal);
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const bagian = str.split('-');
+      return bagian[2] + '-' + bagian[1] + '-' + bagian[0];
+    }
+
+    const date = new Date(tanggal);
+
+    if (isNaN(date.getTime())) return str;
+
+    return date.toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    });
+  }
+
+  function tampilkanStatus(id, pesan, tipe) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.textContent = pesan;
+    el.className = 'status-message ' + tipe;
+    el.style.display = 'block';
+  }
+
+  function sembunyikanStatus(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.textContent = '';
+    el.className = 'status-message';
+    el.style.display = 'none';
+  }
+
+  // =====================================================
+  // NAVIGASI HALAMAN
+  // =====================================================
+
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(function(el) {
+      el.classList.remove('active');
+    });
+
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(function(el) {
+      el.classList.remove('active');
+    });
+
+    const nav = document.getElementById('nav-' + page);
+    if (nav) nav.classList.add('active');
+
+    const judul = {
+      dashboard: 'Dashboard Utama',
+      kegiatan1: 'Input Data Kegiatan Sprint',
+      kegiatan2: 'Input Pengeluaran Kegiatan',
+      petugas: 'Data Petugas'
+    };
+
+    document.getElementById('pageTitle').textContent =
+      judul[page] || 'SIMAK INTELDAKIM';
+
+    document.getElementById('pageSubtitle').textContent =
+      'Sistem Manajemen Administrasi Kegiatan Seksi Inteldakim Pamekasan';
+
+    if (page === 'dashboard') {
+      muatDashboard();
+    }
+
+    if (page === 'petugas') {
+      muatPetugas();
+    }
+  }
+
+  // =====================================================
+  // DASHBOARD
+  // =====================================================
+
+  function muatDashboard() {
+    const mulai = document.getElementById('filterMulai').value;
+    const selesai = document.getElementById('filterSelesai').value;
+
+    document.getElementById('tabelRiwayat').innerHTML =
+      '<tr><td colspan="8" class="table-empty">Memuat data kegiatan...</td></tr>';
+
+    google.script.run
+      .withSuccessHandler(function(data) {
+        data = data || {};
+
+        daftarKegiatan = Array.isArray(data.kegiatan)
+          ? data.kegiatan
+          : [];
+
+        document.getElementById('statKegiatan').textContent =
+          data.jumlahKegiatan != null
+            ? data.jumlahKegiatan
+            : daftarKegiatan.length;
+
+        document.getElementById('statPengeluaran').textContent =
+          formatRupiah(data.totalPengeluaran || 0);
+
+        document.getElementById('statPetugas').textContent =
+          data.jumlahPetugas || 0;
+
+        tampilkanKategori(data.kategori || []);
+        tampilkanRiwayat();
+      })
+      .withFailureHandler(function(error) {
+        document.getElementById('tabelRiwayat').innerHTML =
+          '<tr><td colspan="8" class="table-empty">Gagal memuat data: ' +
+          escapeHTML(error.message) + '</td></tr>';
+      })
+      .getDashboardData(mulai, selesai);
+  }
+
+  function resetFilterDashboard() {
+    document.getElementById('filterMulai').value = '';
+    document.getElementById('filterSelesai').value = '';
+    muatDashboard();
+  }
+
+  function tampilkanKategori(data) {
+    const container = document.getElementById('rekapKategori');
+
+    if (!Array.isArray(data) || data.length === 0) {
+      container.innerHTML =
+        '<div class="table-empty">Belum ada data kategori.</div>';
+      return;
+    }
+
+    container.innerHTML = data.map(function(item) {
+      const nama = item.kategori || item.nama || item.label || '-';
+      const jumlah = item.jumlah || item.total || item.count || 0;
+
+      return `
+        <div class="category-item">
+          <strong>${escapeHTML(nama)}</strong>
+          <span>${escapeHTML(jumlah)} Kegiatan</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function tampilkanRiwayat() {
+    const container = document.getElementById('tabelRiwayat');
+    const keyword = (
+      document.getElementById('searchRiwayat').value || ''
+    ).toLowerCase();
+
+    const hasil = daftarKegiatan.filter(function(item) {
+      const teks = [
+        item.namaSprint,
+        item.noSprint,
+        item.kategoriKegiatan,
+        item.lokasi,
+        item.petugas,
+        Array.isArray(item.daftarPetugas)
+          ? item.daftarPetugas.join(' ')
+          : ''
+      ].join(' ').toLowerCase();
+
+      return teks.includes(keyword);
+    });
+
+    if (hasil.length === 0) {
+      container.innerHTML =
+        '<tr><td colspan="8" class="table-empty">Belum ada data kegiatan.</td></tr>';
+      return;
+    }
+
+    container.innerHTML = hasil.map(function(item, index) {
+      const petugas = Array.isArray(item.daftarPetugas)
+        ? item.daftarPetugas.join(', ')
+        : (item.petugas || '-');
+
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${escapeHTML(item.namaSprint || '-')}</strong></td>
+          <td>${escapeHTML(item.noSprint || '-')}</td>
+          <td>${escapeHTML(formatTanggal(item.tanggalSprint))}</td>
+          <td><span class="badge">${escapeHTML(item.kategoriKegiatan || '-')}</span></td>
+          <td>${escapeHTML(petugas)}</td>
+          <td>${formatRupiah(item.total || 0)}</td>
+          <td>
+            <button class="btn btn-secondary btn-small"
+              onclick="detailKegiatan('${escapeHTML(item.id || '')}')">
+              Detail
+            </button>
+            <button class="btn btn-danger btn-small"
+              onclick="hapusKegiatan('${escapeHTML(item.id || '')}')">
+              Hapus
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function detailKegiatan(id) {
+    const item = daftarKegiatan.find(function(k) {
+      return String(k.id) === String(id);
+    });
+
+    if (!item) {
+      alert('Data kegiatan tidak ditemukan.');
+      return;
+    }
+
+    const petugas = Array.isArray(item.daftarPetugas)
+      ? item.daftarPetugas.join(', ')
+      : (item.petugas || '-');
+
+    let html = `
+      <div class="detail-row">
+        <span>Nama Sprint</span>
+        <strong>${escapeHTML(item.namaSprint || '-')}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Nomor Sprint</span>
+        <strong>${escapeHTML(item.noSprint || '-')}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Tanggal Sprint</span>
+        <strong>${escapeHTML(formatTanggal(item.tanggalSprint))}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Kategori</span>
+        <strong>${escapeHTML(item.kategoriKegiatan || '-')}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Tanggal Kegiatan</span>
+        <strong>${escapeHTML(item.tanggalKegiatan || '-')}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Lokasi</span>
+        <strong>${escapeHTML(item.lokasi || '-')}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Petugas</span>
+        <strong>${escapeHTML(petugas)}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Total Pengeluaran</span>
+        <strong>${formatRupiah(item.total || 0)}</strong>
+      </div>
+    `;
+
+    const pengeluaran = Array.isArray(item.pengeluaran)
+      ? item.pengeluaran
+      : [];
+
+    if (pengeluaran.length) {
+      html += `
+        <h4 style="color:#102D50;margin:20px 0 10px;font-size:13px">
+          Rincian Pengeluaran
+        </h4>
+        <div class="table-wrap">
+          <table style="min-width:500px">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Petugas</th>
+                <th>Keterangan</th>
+                <th>Kategori</th>
+                <th>Nominal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pengeluaran.map(function(p) {
+                return `
+                  <tr>
+                    <td>${escapeHTML(formatTanggal(p.tanggal || p.tanggalPengeluaran))}</td>
+                    <td>${escapeHTML(p.petugas || p.namaPetugas || '-')}</td>
+                    <td>${escapeHTML(p.keterangan || '-')}</td>
+                    <td>${escapeHTML(p.kategori || p.kategoriPengeluaran || '-')}</td>
+                    <td>${formatRupiah(p.nominal || 0)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById('isiDetail').innerHTML = html;
+    document.getElementById('modalDetail').classList.add('show');
+  }
+
+  function tutupModal() {
+    document.getElementById('modalDetail').classList.remove('show');
+  }
+
+  function hapusKegiatan(id) {
+    if (!id) {
+      alert('ID kegiatan tidak ditemukan.');
+      return;
+    }
+
+    if (!confirm('Apakah Anda yakin ingin menghapus kegiatan ini beserta data pengeluarannya?')) {
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        alert((res && res.message) || 'Data kegiatan berhasil dihapus.');
+        muatDashboard();
+      })
+      .withFailureHandler(function(error) {
+        alert('Gagal menghapus kegiatan: ' + error.message);
+      })
+      .hapusKegiatan(id);
+  }
+
+  // =====================================================
+  // DATA PETUGAS
+  // =====================================================
+
+  function muatPetugas() {
+    document.getElementById('petugasTerpilih').innerHTML =
+      '<p class="loading">Memuat daftar petugas...</p>';
+
+    google.script.run
+      .withSuccessHandler(function(data) {
+        daftarPetugas = Array.isArray(data) ? data : [];
+
+        tampilkanPilihanPetugas();
+        tampilkanTabelPetugas();
+      })
+      .withFailureHandler(function(error) {
+        document.getElementById('petugasTerpilih').innerHTML =
+          '<p class="loading">Gagal memuat petugas: ' +
+          escapeHTML(error.message) + '</p>';
+      })
+      .getDaftarPetugas();
+  }
+
+  function simpanDataPetugas() {
+    const data = {
+      nama: document.getElementById('petugasNama').value.trim(),
+      nip: document.getElementById('petugasNip').value.trim(),
+      jabatan: document.getElementById('petugasJabatan').value.trim(),
+      pangkat: document.getElementById('petugasPangkat').value.trim(),
+      seksi: document.getElementById('petugasSeksi').value.trim()
+    };
+
+    if (!data.nama || !data.nip) {
+      tampilkanStatus(
+        'statusPetugas',
+        'Nama dan NIP petugas wajib diisi.',
+        'error'
+      );
+      return;
+    }
+
+    const tombol = document.getElementById('btnSimpanPetugas');
+    tombol.disabled = true;
+    tombol.textContent = 'Menyimpan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        tombol.disabled = false;
+        tombol.textContent = 'Simpan Data Petugas';
+
+        tampilkanStatus(
+          'statusPetugas',
+          (res && res.message) || 'Data petugas berhasil disimpan.',
+          'success'
+        );
+
+        document.getElementById('formPetugas').reset();
+        muatPetugas();
+      })
+      .withFailureHandler(function(error) {
+        tombol.disabled = false;
+        tombol.textContent = 'Simpan Data Petugas';
+
+        tampilkanStatus(
+          'statusPetugas',
+          'Gagal menyimpan petugas: ' + error.message,
+          'error'
+        );
+      })
+      .simpanPetugas(data);
+  }
+
+  function tampilkanTabelPetugas() {
+    const container = document.getElementById('tabelPetugas');
+    const keyword = (
+      document.getElementById('searchDaftarPetugas').value || ''
+    ).toLowerCase();
+
+    const hasil = daftarPetugas.filter(function(p) {
+      return [
+        p.nama,
+        p.nip,
+        p.jabatan,
+        p.pangkat,
+        p.seksi
+      ].join(' ').toLowerCase().includes(keyword);
+    });
+
+    if (!hasil.length) {
+      container.innerHTML =
+        '<tr><td colspan="6" class="table-empty">Belum ada data petugas.</td></tr>';
+      return;
+    }
+
+    container.innerHTML = hasil.map(function(p, index) {
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${escapeHTML(p.nama || '-')}</strong></td>
+          <td>${escapeHTML(p.nip || '-')}</td>
+          <td>${escapeHTML(p.jabatan || '-')}</td>
+          <td>${escapeHTML(p.pangkat || '-')}</td>
+          <td>${escapeHTML(p.seksi || '-')}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // =====================================================
+  // PEMILIHAN MULTI PETUGAS
+  // =====================================================
+
+  function tampilkanPilihanPetugas() {
+    const container = document.getElementById('petugasTerpilih');
+
+    if (!daftarPetugas.length) {
+      container.innerHTML =
+        '<p class="loading">Belum ada data petugas. Silakan tambahkan petugas melalui menu Data Petugas.</p>';
+      return;
+    }
+
+    container.innerHTML = daftarPetugas.map(function(p, index) {
+      const nama = p.nama || '';
+
+      return `
+        <label class="petugas-checkbox-item"
+          data-nama="${escapeHTML(nama.toLowerCase())}">
+          <input
+            type="checkbox"
+            class="checkbox-petugas"
+            value="${escapeHTML(nama)}"
+            onchange="perbaruiPreviewPetugas()">
+          <span>${escapeHTML(nama)}</span>
+        </label>
+      `;
+    }).join('');
+
+    perbaruiPreviewPetugas();
+  }
+
+  function ambilPetugasTerpilih() {
+    return Array.from(
+      document.querySelectorAll('.checkbox-petugas:checked')
+    ).map(function(input) {
+      return input.value;
+    });
+  }
+
+  function perbaruiPreviewPetugas() {
+    const petugas = ambilPetugasTerpilih();
+    const preview = document.getElementById('previewPetugas');
+
+    if (!petugas.length) {
+      preview.innerHTML = 'Belum ada petugas yang dipilih.';
+      return;
+    }
+
+    preview.innerHTML =
+      '<strong>' + petugas.length + ' petugas dipilih:</strong><br>' +
+      petugas.map(function(nama, index) {
+        return (index + 1) + '. ' + escapeHTML(nama);
+      }).join('<br>');
+  }
+
+  function pilihSemuaPetugas(status) {
+    document.querySelectorAll('.checkbox-petugas').forEach(function(input) {
+      const label = input.closest('.petugas-checkbox-item');
+
+      if (label && label.style.display !== 'none') {
+        input.checked = status;
+      }
+    });
+
+    perbaruiPreviewPetugas();
+  }
+
+  function filterPilihanPetugas() {
+    const keyword = (
+      document.getElementById('searchPetugasPilihan').value || ''
+    ).toLowerCase();
+
+    document.querySelectorAll('.petugas-checkbox-item').forEach(function(item) {
+      const nama = item.getAttribute('data-nama') || '';
+      item.style.display = nama.includes(keyword) ? 'flex' : 'none';
+    });
+  }
+
+  // =====================================================
+  // INPUT KEGIATAN SPRINT
+  // =====================================================
+
+  function mulaiInputKegiatan() {
+    resetFormKegiatan();
+    muatDaftarPilihanPetugas();
+    showPage('kegiatan1');
+  }
+
+  function muatDaftarPilihanPetugas() {
+    google.script.run
+      .withSuccessHandler(function(data) {
+        daftarPetugas = Array.isArray(data) ? data : [];
+        tampilkanPilihanPetugas();
+      })
+      .withFailureHandler(function(error) {
+        document.getElementById('petugasTerpilih').innerHTML =
+          '<p class="loading">Gagal memuat petugas: ' +
+          escapeHTML(error.message) + '</p>';
+      })
+      .getDaftarPetugas();
+  }
+
+  function validasiKegiatan() {
+    const namaSprint = document.getElementById('namaSprint').value.trim();
+    const noSprint = document.getElementById('noSprint').value.trim();
+    const tanggalSprint = document.getElementById('tanggalSprint').value;
+    const kategori = document.getElementById('kategoriKegiatan').value;
+    const tanggalMulai = document.getElementById('tanggalMulai').value;
+    const tanggalSelesai = document.getElementById('tanggalSelesai').value;
+    const lokasi = document.getElementById('lokasi').value.trim();
+    const petugas = ambilPetugasTerpilih();
+
+    if (!namaSprint || !noSprint || !tanggalSprint ||
+        !kategori || !tanggalMulai || !tanggalSelesai || !lokasi) {
+      alert('Mohon lengkapi seluruh data kegiatan yang wajib diisi.');
+      return false;
+    }
+
+    if (tanggalSelesai < tanggalMulai) {
+      alert('Tanggal kegiatan selesai tidak boleh lebih awal dari tanggal mulai.');
+      return false;
+    }
+
+    if (!petugas.length) {
+      alert('Pilih minimal satu petugas pelaksana.');
+      return false;
+    }
+
+    draftKegiatan = {
+      namaSprint: namaSprint,
+      noSprint: noSprint,
+      tanggalSprint: tanggalSprint,
+      kategoriKegiatan: kategori,
+      tanggalMulai: tanggalMulai,
+      tanggalSelesai: tanggalSelesai,
+      lokasi: lokasi,
+      petugas: petugas
+    };
+
+    return true;
+  }
+
+  function lanjutKePengeluaran() {
+    if (!validasiKegiatan()) return;
+
+    tampilkanRingkasanDraft();
+    showPage('kegiatan2');
+
+    document.getElementById('step2Indicator').classList.add('active');
+
+    if (jumlahExpense === 0) {
+      tambahPengeluaran();
+    }
+  }
+
+  function tampilkanRingkasanDraft() {
+    const el = document.getElementById('ringkasanDraft');
+
+    el.innerHTML = `
+      <strong>Nama Sprint:</strong> ${escapeHTML(draftKegiatan.namaSprint)}<br>
+      <strong>Nomor Sprint:</strong> ${escapeHTML(draftKegiatan.noSprint)}<br>
+      <strong>Tanggal Sprint:</strong> ${escapeHTML(formatTanggal(draftKegiatan.tanggalSprint))}<br>
+      <strong>Kategori:</strong> ${escapeHTML(draftKegiatan.kategoriKegiatan)}<br>
+      <strong>Tanggal Kegiatan:</strong>
+      ${escapeHTML(formatTanggal(draftKegiatan.tanggalMulai))}
+      s.d.
+      ${escapeHTML(formatTanggal(draftKegiatan.tanggalSelesai))}<br>
+      <strong>Lokasi:</strong> ${escapeHTML(draftKegiatan.lokasi)}<br>
+      <strong>Petugas:</strong> ${draftKegiatan.petugas.map(escapeHTML).join(', ')}
+    `;
+  }
+
+  function kembaliKeDataKegiatan() {
+    showPage('kegiatan1');
+  }
+
+  function resetFormKegiatan() {
+    document.getElementById('namaSprint').value = '';
+    document.getElementById('noSprint').value = '';
+    document.getElementById('tanggalSprint').value = '';
+    document.getElementById('kategoriKegiatan').value = '';
+    document.getElementById('tanggalMulai').value = '';
+    document.getElementById('tanggalSelesai').value = '';
+    document.getElementById('lokasi').value = '';
+
+    document.getElementById('searchPetugasPilihan').value = '';
+    document.getElementById('previewPetugas').innerHTML =
+      'Belum ada petugas yang dipilih.';
+
+    draftKegiatan = {};
+    jumlahExpense = 0;
+
+    document.getElementById('expenseList').innerHTML = '';
+    document.getElementById('totalPengeluaran').textContent = 'Rp0';
+
+    document.getElementById('step2Indicator').classList.remove('active');
+
+    sembunyikanStatus('statusSimpan');
+  }
+
+  // =====================================================
+  // INPUT PENGELUARAN
+  // =====================================================
+
+  function tambahPengeluaran() {
+    jumlahExpense++;
+
+    const id = jumlahExpense;
+    const container = document.getElementById('expenseList');
+
+    const pilihanPetugas = (draftKegiatan.petugas || []).map(function(nama) {
+      return `<option value="${escapeHTML(nama)}">${escapeHTML(nama)}</option>`;
+    }).join('');
+
+    const pilihanKategori = kategoriPengeluaran.map(function(kategori) {
+      return `<option value="${escapeHTML(kategori)}">${escapeHTML(kategori)}</option>`;
+    }).join('');
+
+    const html = `
+      <div class="expense-card" id="expense-${id}">
+        <div class="expense-header">
+          <strong>Pengeluaran #${id}</strong>
+          <button type="button" class="btn btn-danger btn-small"
+            onclick="hapusPengeluaran(${id})">
+            Hapus
+          </button>
+        </div>
+
+        <div class="expense-grid">
+          <div class="field">
+            <label>Petugas <span class="required">*</span></label>
+            <select class="expense-petugas">
+              <option value="">Pilih petugas</option>
+              ${pilihanPetugas}
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Tanggal Pengeluaran <span class="required">*</span></label>
+            <input type="date" class="expense-tanggal">
+          </div>
+
+          <div class="field">
+            <label>Keterangan <span class="required">*</span></label>
+            <input type="text" class="expense-keterangan"
+              placeholder="Contoh: Biaya transportasi kegiatan">
+          </div>
+
+          <div class="field">
+            <label>Kategori Pengeluaran <span class="required">*</span></label>
+            <select class="expense-kategori">
+              <option value="">Pilih kategori</option>
+              ${pilihanKategori}
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Nominal (Rp) <span class="required">*</span></label>
+            <input type="number" min="0" step="1"
+              class="expense-nominal"
+              placeholder="Masukkan nominal"
+              oninput="hitungTotal()">
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', html);
+    hitungTotal();
+  }
+
+  function hapusPengeluaran(id) {
+    const el = document.getElementById('expense-' + id);
+    if (el) el.remove();
+    hitungTotal();
+  }
+
+  function hitungTotal() {
+    let total = 0;
+
+    document.querySelectorAll('.expense-nominal').forEach(function(input) {
+      total += Number(input.value || 0);
+    });
+
+    document.getElementById('totalPengeluaran').textContent =
+      formatRupiah(total);
+
+    return total;
+  }
+
+  function ambilDataPengeluaran() {
+    const cards = document.querySelectorAll('.expense-card');
+    const data = [];
+
+    cards.forEach(function(card) {
+      data.push({
+        petugas: card.querySelector('.expense-petugas').value,
+        tanggal: card.querySelector('.expense-tanggal').value,
+        keterangan: card.querySelector('.expense-keterangan').value.trim(),
+        kategori: card.querySelector('.expense-kategori').value,
+        nominal: Number(card.querySelector('.expense-nominal').value || 0)
+      });
+    });
+
+    return data;
+  }
+
+  // =====================================================
+  // SIMPAN KEGIATAN
+  // =====================================================
+
+  function simpanDraftKegiatan() {
+    const pengeluaran = ambilDataPengeluaran();
+
+    if (!pengeluaran.length) {
+      tampilkanStatus(
+        'statusSimpan',
+        'Tambahkan minimal satu rincian pengeluaran.',
+        'error'
+      );
+      return;
+    }
+
+    const tidakValid = pengeluaran.some(function(item) {
+      return !item.petugas ||
+        !item.tanggal ||
+        !item.keterangan ||
+        !item.kategori ||
+        item.nominal <= 0;
+    });
+
+    if (tidakValid) {
+      tampilkanStatus(
+        'statusSimpan',
+        'Lengkapi seluruh kolom pengeluaran. Nominal harus lebih dari nol.',
+        'error'
+      );
+      return;
+    }
+
+    const total = pengeluaran.reduce(function(sum, item) {
+      return sum + Number(item.nominal || 0);
+    }, 0);
+
+    const data = {
+      namaSprint: draftKegiatan.namaSprint,
+      noSprint: draftKegiatan.noSprint,
+      tanggalSprint: draftKegiatan.tanggalSprint,
+      kategoriKegiatan: draftKegiatan.kategoriKegiatan,
+      tanggalMulai: draftKegiatan.tanggalMulai,
+      tanggalSelesai: draftKegiatan.tanggalSelesai,
+      lokasi: draftKegiatan.lokasi,
+
+      // Beberapa petugas untuk satu kegiatan
+      petugas: draftKegiatan.petugas,
+
+      // Rincian pengeluaran
+      pengeluaran: pengeluaran,
+      totalPengeluaran: total
+    };
+
+    const tombol = document.getElementById('btnSimpanKegiatan');
+    tombol.disabled = true;
+    tombol.textContent = 'Menyimpan...';
+
+    tampilkanStatus(
+      'statusSimpan',
+      'Sedang menyimpan data kegiatan...',
+      'success'
+    );
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        tombol.disabled = false;
+        tombol.textContent = 'Simpan Kegiatan';
+
+        alert((res && res.message) || 'Kegiatan berhasil disimpan.');
+
+        resetFormKegiatan();
+        showPage('dashboard');
+      })
+      .withFailureHandler(function(error) {
+        tombol.disabled = false;
+        tombol.textContent = 'Simpan Kegiatan';
+
+        tampilkanStatus(
+          'statusSimpan',
+          'Gagal menyimpan kegiatan: ' + error.message,
+          'error'
+        );
+      })
+      .simpanKegiatan(data);
+  }
+
+  // =====================================================
+  // INISIALISASI
+  // =====================================================
+
+  document.addEventListener('DOMContentLoaded', function() {
+    muatDashboard();
+    muatDaftarPilihanPetugas();
+
+    document.getElementById('modalDetail').addEventListener('click', function(e) {
+      if (e.target === this) {
+        tutupModal();
+      }
+    });
+  });
+</script>
+</body>
+</html>
